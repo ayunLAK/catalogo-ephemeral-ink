@@ -1025,6 +1025,7 @@
         var src = p.img;
         if (c && c.img) src = c.img;
         else if (sz && sz.img) src = sz.img;
+        if (src && src.indexOf("data:") === 0) return src;
         return src + "?v=20261204";
       }
       function cartKey(p) {
