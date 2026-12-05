@@ -1057,6 +1057,65 @@
         return s;
       }
 
+      /* ============ Analytics: eventos de comercio (GA4) ============ */
+      /* view_item: producto visto en pantalla. add_to_cart /
+         remove_from_cart: agregar o quitar del carrito. begin_checkout +
+         click_whatsapp: pedido enviado por WhatsApp. Los datos empiezan
+         a contar desde esta publicación; no recuperan visitas pasadas. */
+      var viewedProducts = {};
+      function catName(id) {
+        var n = "";
+        CATS.forEach(function (c) { if (c.id === id) n = c.name; });
+        return n;
+      }
+      function gaItem(p, qty) {
+        return {
+          item_id: p.id,
+          item_name: p.name,
+          item_category: catName(p.cat),
+          item_brand: p.brand || "",
+          price: selPrice(p),
+          quantity: qty || 1
+        };
+      }
+      function gaItems() {
+        var a = [];
+        Object.keys(state.cart).forEach(function (k) {
+          var it = state.cart[k];
+          var p = productById(it.pid);
+          if (p) a.push({
+            item_id: p.id,
+            item_name: displayName(it),
+            item_category: catName(p.cat),
+            item_brand: p.brand || "",
+            price: it.price,
+            quantity: it.qty
+          });
+        });
+        return a;
+      }
+      function trackGA(name, params) {
+        try { if (typeof gtag === "function") gtag("event", name, params || {}); } catch (e) {}
+      }
+      function trackViewItem(p) {
+        if (viewedProducts[p.id]) return;
+        viewedProducts[p.id] = true;
+        trackGA("view_item", { currency: "MXN", value: selPrice(p), items: [gaItem(p, 1)] });
+      }
+      function observeCards() {
+        if (!("IntersectionObserver" in window)) return;
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) {
+              var p = productById(en.target.getAttribute("data-card"));
+              if (p) trackViewItem(p);
+              io.unobserve(en.target);
+            }
+          });
+        }, { rootMargin: "0px 0px -10% 0px" });
+        document.querySelectorAll("[data-card]").forEach(function (el) { io.observe(el); });
+      }
+
       /* ============ Cobertura ============ */
       function calcCoverage(km, sub) {
         if (km > MAX_DELIVERY_KM) return { status: "blocked", fee: null };
@@ -1226,13 +1285,15 @@
           html = '<div class="empty-note" style="display:block;margin-top:38px">Sin resultados para tu búsqueda. Prueba con otro color o producto.</div>';
         }
         $("catalog").innerHTML = html;
+        observeCards();
       }
 
       /* ============ Carrito: cambios ============ */
       function changeQty(p, delta, announce) {
         var key = cartKey(p);
         var item = state.cart[key];
-        var q = (item ? item.qty : 0) + delta;
+        var prevQty = item ? item.qty : 0;
+        var q = prevQty + delta;
         if (q <= 0) {
           delete state.cart[key];
         } else if (item) {
@@ -1248,6 +1309,8 @@
             qty: q
           };
         }
+        if (delta > 0) trackGA("add_to_cart", { currency: "MXN", value: selPrice(p) * delta, items: [gaItem(p, delta)] });
+        else if (delta < 0 && prevQty > 0 && q <= 0) trackGA("remove_from_cart", { currency: "MXN", value: selPrice(p) * prevQty, items: [gaItem(p, prevQty)] });
         if (announce && q > 0) toast(displayName(state.cart[key]) + " agregado a tu pedido");
         render();
         renderCart();
@@ -1256,8 +1319,14 @@
       function changeQtyByKey(key, delta) {
         var item = state.cart[key];
         if (!item) return;
+        var prevQty = item.qty;
+        var p = productById(item.pid);
         item.qty += delta;
         if (item.qty <= 0) delete state.cart[key];
+        if (p) {
+          if (delta > 0) trackGA("add_to_cart", { currency: "MXN", value: item.price * delta, items: [{ item_id: p.id, item_name: displayName(item), item_category: catName(p.cat), item_brand: p.brand || "", price: item.price, quantity: delta }] });
+          else if (delta < 0 && prevQty > 0 && item.qty <= 0) trackGA("remove_from_cart", { currency: "MXN", value: item.price * prevQty, items: [{ item_id: p.id, item_name: displayName(item), item_category: catName(p.cat), item_brand: p.brand || "", price: item.price, quantity: prevQty }] });
+        }
         render();
         renderCart();
         if (state.coverage.verified) renderCoverage();
@@ -1304,7 +1373,13 @@
           });
           lines.querySelectorAll("[data-rm]").forEach(function (b) {
             b.addEventListener("click", function () {
-              delete state.cart[b.getAttribute("data-rm")];
+              var rmKey = b.getAttribute("data-rm");
+              var rmItem = state.cart[rmKey];
+              if (rmItem) {
+                var rmP = productById(rmItem.pid);
+                if (rmP) trackGA("remove_from_cart", { currency: "MXN", value: rmItem.price * rmItem.qty, items: [{ item_id: rmP.id, item_name: displayName(rmItem), item_category: catName(rmP.cat), item_brand: rmP.brand || "", price: rmItem.price, quantity: rmItem.qty }] });
+              }
+              delete state.cart[rmKey];
               render(); renderCart();
               if (state.coverage.verified) renderCoverage();
             });
@@ -1410,6 +1485,10 @@
           }
         }
         note.textContent = "";
+        var orderItems = gaItems();
+        var orderValue = subtotal();
+        trackGA("begin_checkout", { currency: "MXN", value: orderValue, items: orderItems });
+        trackGA("click_whatsapp", { currency: "MXN", value: orderValue, items: orderItems });
         window.open(waLink(buildOrderText()), "_blank", "noopener");
       }
 
@@ -1501,13 +1580,16 @@
           getSel(p1).ci = +parts[1];
           var c1 = selColor(p1);
           if (c1 && c1.sizes && c1.sizes.indexOf(getSel(p1).si) === -1) getSel(p1).si = c1.sizes[0];
+          trackGA("select_item", { currency: "MXN", value: selPrice(p1), items: [gaItem(p1, 1)] });
           render();
           return;
         }
         var szb = e.target.closest("[data-size]");
         if (szb) {
           var parts2 = szb.getAttribute("data-size").split(":");
-          getSel(productById(parts2[0])).si = +parts2[1];
+          var p2 = productById(parts2[0]);
+          getSel(p2).si = +parts2[1];
+          trackGA("select_item", { currency: "MXN", value: selPrice(p2), items: [gaItem(p2, 1)] });
           render();
           return;
         }
