@@ -19,10 +19,10 @@
     <title>Catálogo - Ephemeral Ink Supply</title>
     <meta name="description" content="Catálogo de Ephemeral Ink Supply en Pachuca: aerosoles, marcadores, tintas y accesorios para graffiti y arte urbano. Arma tu pedido, elige entrega a domicilio o recoger en tienda y confírmalo por WhatsApp." />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://ayunlak.github.io/catalogo-ephemeral-ink/" />
     <meta property="og:site_name" content="Catálogo - Ephemeral Ink Supply" />
     <meta property="og:title" content="Catálogo - Ephemeral Ink Supply" />
     <meta property="og:description" content="Aerosoles, marcadores, tintas y accesorios para graffiti y arte urbano en Pachuca. Arma tu pedido, elige entrega a domicilio o recoger en tienda y confírmalo por WhatsApp." />
+    <meta property="og:url" content="https://ayunlak.github.io/catalogo-ephemeral-ink/" />
     <meta property="og:image" content="https://ayunlak.github.io/catalogo-ephemeral-ink/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -33,7 +33,7 @@
     <meta name="application-name" content="Catálogo - Ephemeral Ink Supply" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Special+Elite&display=swap" rel="stylesheet" />
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
 
@@ -317,6 +317,75 @@
       .step p { margin: 0; color: var(--ink-2); font-size: .92rem; }
       @media (max-width: 720px) { .steps { grid-template-columns: 1fr; } }
 
+      /* ---------- Tatuajes (tarjeta vintage, estilo Embajador de Tinta) ---------- */
+      .tattoo-wrap { padding-top: 46px; }
+      .tattoo-card {
+        position: relative;
+        background: #f8f3e4;
+        color: #141311;
+        border: 2px solid #141311;
+        font-family: "Special Elite", "Courier New", monospace;
+        padding: 30px 26px 28px;
+        text-align: center;
+      }
+      .tattoo-card::before {
+        content: ""; position: absolute; inset: 6px;
+        border: 1.5px solid #141311; pointer-events: none;
+      }
+      .tattoo-corner {
+        position: absolute; font-size: 15px; line-height: 1; color: #141311;
+        pointer-events: none;
+      }
+      .tattoo-corner.tl { top: 13px; left: 14px; }
+      .tattoo-corner.tr { top: 13px; right: 14px; transform: rotate(90deg); }
+      .tattoo-corner.br { bottom: 13px; right: 14px; transform: rotate(180deg); }
+      .tattoo-corner.bl { bottom: 13px; left: 14px; transform: rotate(270deg); }
+      .tattoo-toggle {
+        display: block; width: 100%; background: none; border: 0; padding: 4px 8px;
+        font-family: inherit; color: #141311; text-align: center;
+      }
+      .tattoo-q {
+        display: block; font-weight: 700; text-align: center;
+        font-size: clamp(1.35rem, 4.6vw, 1.9rem); line-height: 1.25; letter-spacing: .01em;
+      }
+      .tattoo-chev {
+        display: inline-block; margin-top: 8px; font-size: 1rem; line-height: 1;
+        transition: transform .25s ease;
+      }
+      .tattoo-toggle[aria-expanded="true"] .tattoo-chev { transform: rotate(180deg); }
+      .tattoo-body { overflow: hidden; }
+      .tattoo-body[hidden] { display: none; }
+      .tattoo-styles {
+        margin: 14px 0 0; font-size: 1.02rem; letter-spacing: .06em; text-transform: uppercase;
+      }
+      .tattoo-place { margin: 6px 0 0; color: #3f3c36; font-size: .98rem; }
+      .tattoo-divider {
+        display: flex; align-items: center; gap: 12px; max-width: 340px;
+        margin: 18px auto 16px; color: #141311;
+      }
+      .tattoo-divider::before, .tattoo-divider::after {
+        content: ""; flex: 1; border-top: 1.5px solid #141311;
+      }
+      .tattoo-divider span { font-size: .8rem; line-height: 1; }
+      .tattoo-info {
+        margin: 0 auto; max-width: 52ch; color: #3f3c36; font-size: 1rem; line-height: 1.55;
+      }
+      .tattoo-actions {
+        display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 22px;
+      }
+      .tattoo-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        font-family: inherit; font-size: 1rem; letter-spacing: .03em; text-decoration: none;
+        padding: 12px 22px; min-height: 48px; border: 2px solid #141311;
+      }
+      .tattoo-btn-dark { background: #141311; color: #f8f3e4; }
+      .tattoo-btn-light { background: #f8f3e4; color: #141311; }
+      @media (max-width: 560px) {
+        .tattoo-card { padding: 26px 18px 24px; }
+        .tattoo-actions { flex-direction: column; }
+        .tattoo-btn { width: 100%; }
+      }
+
       footer {
         border-top: 3px solid var(--ink); margin-top: 48px;
         padding: 22px 0 30px; color: var(--ink-2); font-size: .9rem;
@@ -558,6 +627,29 @@
     </div>
 
     <main class="wrap" id="catalog"></main>
+
+    <section class="wrap tattoo-wrap" aria-label="Reserva de tatuajes">
+      <div class="tattoo-card">
+        <span class="tattoo-corner tl" aria-hidden="true">❧</span>
+        <span class="tattoo-corner tr" aria-hidden="true">❧</span>
+        <span class="tattoo-corner br" aria-hidden="true">❧</span>
+        <span class="tattoo-corner bl" aria-hidden="true">❧</span>
+        <button class="tattoo-toggle" id="tattooToggle" type="button" aria-expanded="false" aria-controls="tattooBody">
+          <span class="tattoo-q">¿Traes un tatuaje en mente?</span>
+          <span class="tattoo-chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="tattoo-body" id="tattooBody" hidden>
+          <p class="tattoo-styles">Fine Line · Graywash · Black&amp;Gray</p>
+          <p class="tattoo-place">Pachuca de Soto, Hidalgo</p>
+          <div class="tattoo-divider" aria-hidden="true"><span>◆</span></div>
+          <p class="tattoo-info">Desde $600 · Anticipo $200 para apartar tu cita. Todos los días 10:00–18:00, con cita previa. Estudio privado en San Cayetano.</p>
+          <div class="tattoo-actions">
+            <a class="tattoo-btn tattoo-btn-dark" id="tattooReserve" href="https://ayunlak.github.io/reserva-tatuajes/" target="_blank" rel="noopener">Reservar</a>
+            <a class="tattoo-btn tattoo-btn-light" id="tattooInstagram" href="https://www.instagram.com/ephemeralink.lak/" target="_blank" rel="noopener">Ve el portafolio en Instagram</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <div class="wrap order-info">
       <div class="order-box">
@@ -1047,6 +1139,94 @@
         return p.name + (lbl ? " — " + lbl : "");
       }
 
+      /* ============ Google Analytics 4: eventos de comercio ============
+         Eventos enviados a GA4 (propiedad G-1PRQ6JF4CX):
+         - view_item: un producto entra en pantalla (una vez por producto).
+         - add_to_cart / remove_from_cart: cambios en el carrito, con
+           nombre, variante (color/tamaño) y precio del producto.
+         - view_cart: se abre el panel «Mi pedido».
+         - begin_checkout: se intenta enviar el pedido.
+         - click_whatsapp: clic en «Enviar pedido por WhatsApp», un evento
+           por producto del pedido, para poder cruzar en Analytics
+           producto × ciudad × fuente/medio × clics a WhatsApp.
+         Ciudad y fuente/medio los aporta GA4 automáticamente por sesión;
+         el producto viaja en items[] (item_name, item_variant, price). */
+      function gaTrack(eventName, params) {
+        try {
+          if (typeof gtag === "function") gtag("event", eventName, params || {});
+        } catch (err) { /* Analytics bloqueado no debe romper el catálogo */ }
+      }
+      function gaCategoryName(p) {
+        for (var i = 0; i < CATS.length; i++) if (CATS[i].id === p.cat) return CATS[i].name;
+        return p.cat || "";
+      }
+      function gaItemForProduct(p, qty) {
+        var c = selColor(p), sz = selSize(p);
+        var variantParts = [];
+        if (c && c.name) variantParts.push(c.name);
+        if (sz && sz.label) variantParts.push(sz.label);
+        return {
+          item_id: p.id,
+          item_name: p.name,
+          item_brand: p.brand || "Ephemeral Ink Supply",
+          item_category: gaCategoryName(p),
+          item_category2: subLabel(p.cat, p.sub) || undefined,
+          item_variant: variantParts.join(" · ") || undefined,
+          price: selPrice(p),
+          quantity: qty || 1
+        };
+      }
+      function gaItemForCartItem(item) {
+        var p = productById(item.pid);
+        if (!p) return { item_id: item.pid, item_name: item.pid, price: item.price, quantity: item.qty };
+        var variantParts = [];
+        if (item.color) variantParts.push(item.color);
+        if (item.size) variantParts.push(item.size);
+        return {
+          item_id: p.id,
+          item_name: p.name,
+          item_brand: p.brand || "Ephemeral Ink Supply",
+          item_category: gaCategoryName(p),
+          item_category2: subLabel(p.cat, p.sub) || undefined,
+          item_variant: variantParts.join(" · ") || undefined,
+          price: item.price,
+          quantity: item.qty
+        };
+      }
+      function gaCartItems() {
+        return Object.keys(state.cart).map(function (key) { return gaItemForCartItem(state.cart[key]); });
+      }
+      var gaViewedProducts = {};
+      var gaViewObserver = null;
+      function observeProductCards() {
+        var cards = document.querySelectorAll("[data-card]");
+        if (!cards.length) return;
+        if (!("IntersectionObserver" in window)) {
+          cards.forEach(function (card) {
+            var pid = card.getAttribute("data-card");
+            if (pid && !gaViewedProducts[pid]) {
+              gaViewedProducts[pid] = true;
+              var p = productById(pid);
+              if (p) gaTrack("view_item", { currency: "MXN", value: selPrice(p), items: [gaItemForProduct(p, 1)] });
+            }
+          });
+          return;
+        }
+        if (gaViewObserver) gaViewObserver.disconnect();
+        gaViewObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var pid = entry.target.getAttribute("data-card");
+            gaViewObserver.unobserve(entry.target);
+            if (!pid || gaViewedProducts[pid]) return;
+            gaViewedProducts[pid] = true;
+            var p = productById(pid);
+            if (p) gaTrack("view_item", { currency: "MXN", value: selPrice(p), items: [gaItemForProduct(p, 1)] });
+          });
+        }, { threshold: 0.45 });
+        cards.forEach(function (card) { gaViewObserver.observe(card); });
+      }
+
       /* ============ Carrito: totales ============ */
       function cartCount() {
         var n = 0; for (var k in state.cart) n += state.cart[k].qty;
@@ -1055,65 +1235,6 @@
       function subtotal() {
         var s = 0; for (var k in state.cart) s += state.cart[k].price * state.cart[k].qty;
         return s;
-      }
-
-      /* ============ Analytics: eventos de comercio (GA4) ============ */
-      /* view_item: producto visto en pantalla. add_to_cart /
-         remove_from_cart: agregar o quitar del carrito. begin_checkout +
-         click_whatsapp: pedido enviado por WhatsApp. Los datos empiezan
-         a contar desde esta publicación; no recuperan visitas pasadas. */
-      var viewedProducts = {};
-      function catName(id) {
-        var n = "";
-        CATS.forEach(function (c) { if (c.id === id) n = c.name; });
-        return n;
-      }
-      function gaItem(p, qty) {
-        return {
-          item_id: p.id,
-          item_name: p.name,
-          item_category: catName(p.cat),
-          item_brand: p.brand || "",
-          price: selPrice(p),
-          quantity: qty || 1
-        };
-      }
-      function gaItems() {
-        var a = [];
-        Object.keys(state.cart).forEach(function (k) {
-          var it = state.cart[k];
-          var p = productById(it.pid);
-          if (p) a.push({
-            item_id: p.id,
-            item_name: displayName(it),
-            item_category: catName(p.cat),
-            item_brand: p.brand || "",
-            price: it.price,
-            quantity: it.qty
-          });
-        });
-        return a;
-      }
-      function trackGA(name, params) {
-        try { if (typeof gtag === "function") gtag("event", name, params || {}); } catch (e) {}
-      }
-      function trackViewItem(p) {
-        if (viewedProducts[p.id]) return;
-        viewedProducts[p.id] = true;
-        trackGA("view_item", { currency: "MXN", value: selPrice(p), items: [gaItem(p, 1)] });
-      }
-      function observeCards() {
-        if (!("IntersectionObserver" in window)) return;
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (en) {
-            if (en.isIntersecting) {
-              var p = productById(en.target.getAttribute("data-card"));
-              if (p) trackViewItem(p);
-              io.unobserve(en.target);
-            }
-          });
-        }, { rootMargin: "0px 0px -10% 0px" });
-        document.querySelectorAll("[data-card]").forEach(function (el) { io.observe(el); });
       }
 
       /* ============ Cobertura ============ */
@@ -1285,15 +1406,15 @@
           html = '<div class="empty-note" style="display:block;margin-top:38px">Sin resultados para tu búsqueda. Prueba con otro color o producto.</div>';
         }
         $("catalog").innerHTML = html;
-        observeCards();
+        observeProductCards();
       }
 
       /* ============ Carrito: cambios ============ */
       function changeQty(p, delta, announce) {
         var key = cartKey(p);
         var item = state.cart[key];
-        var prevQty = item ? item.qty : 0;
-        var q = prevQty + delta;
+        var q = (item ? item.qty : 0) + delta;
+        var trackedItem = item ? gaItemForCartItem(item) : gaItemForProduct(p, Math.abs(delta));
         if (q <= 0) {
           delete state.cart[key];
         } else if (item) {
@@ -1309,8 +1430,11 @@
             qty: q
           };
         }
-        if (delta > 0) trackGA("add_to_cart", { currency: "MXN", value: selPrice(p) * delta, items: [gaItem(p, delta)] });
-        else if (delta < 0 && prevQty > 0 && q <= 0) trackGA("remove_from_cart", { currency: "MXN", value: selPrice(p) * prevQty, items: [gaItem(p, prevQty)] });
+        if (delta > 0) {
+          gaTrack("add_to_cart", { currency: "MXN", value: trackedItem.price * delta, items: [Object.assign({}, trackedItem, { quantity: delta })] });
+        } else if (delta < 0) {
+          gaTrack("remove_from_cart", { currency: "MXN", value: trackedItem.price * Math.abs(delta), items: [Object.assign({}, trackedItem, { quantity: Math.abs(delta) })] });
+        }
         if (announce && q > 0) toast(displayName(state.cart[key]) + " agregado a tu pedido");
         render();
         renderCart();
@@ -1319,13 +1443,13 @@
       function changeQtyByKey(key, delta) {
         var item = state.cart[key];
         if (!item) return;
-        var prevQty = item.qty;
-        var p = productById(item.pid);
+        var trackedItem = gaItemForCartItem(item);
         item.qty += delta;
         if (item.qty <= 0) delete state.cart[key];
-        if (p) {
-          if (delta > 0) trackGA("add_to_cart", { currency: "MXN", value: item.price * delta, items: [{ item_id: p.id, item_name: displayName(item), item_category: catName(p.cat), item_brand: p.brand || "", price: item.price, quantity: delta }] });
-          else if (delta < 0 && prevQty > 0 && item.qty <= 0) trackGA("remove_from_cart", { currency: "MXN", value: item.price * prevQty, items: [{ item_id: p.id, item_name: displayName(item), item_category: catName(p.cat), item_brand: p.brand || "", price: item.price, quantity: prevQty }] });
+        if (delta > 0) {
+          gaTrack("add_to_cart", { currency: "MXN", value: trackedItem.price * delta, items: [Object.assign({}, trackedItem, { quantity: delta })] });
+        } else if (delta < 0) {
+          gaTrack("remove_from_cart", { currency: "MXN", value: trackedItem.price * Math.abs(delta), items: [Object.assign({}, trackedItem, { quantity: Math.abs(delta) })] });
         }
         render();
         renderCart();
@@ -1376,8 +1500,8 @@
               var rmKey = b.getAttribute("data-rm");
               var rmItem = state.cart[rmKey];
               if (rmItem) {
-                var rmP = productById(rmItem.pid);
-                if (rmP) trackGA("remove_from_cart", { currency: "MXN", value: rmItem.price * rmItem.qty, items: [{ item_id: rmP.id, item_name: displayName(rmItem), item_category: catName(rmP.cat), item_brand: rmP.brand || "", price: rmItem.price, quantity: rmItem.qty }] });
+                var rmTracked = gaItemForCartItem(rmItem);
+                gaTrack("remove_from_cart", { currency: "MXN", value: rmTracked.price * rmTracked.quantity, items: [rmTracked] });
               }
               delete state.cart[rmKey];
               render(); renderCart();
@@ -1485,10 +1609,28 @@
           }
         }
         note.textContent = "";
-        var orderItems = gaItems();
-        var orderValue = subtotal();
-        trackGA("begin_checkout", { currency: "MXN", value: orderValue, items: orderItems });
-        trackGA("click_whatsapp", { currency: "MXN", value: orderValue, items: orderItems });
+        var gaItems = gaCartItems();
+        var gaValue = subtotal();
+        gaTrack("begin_checkout", {
+          currency: "MXN",
+          value: gaValue,
+          delivery_mode: state.mode || undefined,
+          items: gaItems
+        });
+        /* Un click_whatsapp por producto: así el reporte puede cruzar
+           producto × ciudad × fuente/medio sin mezclar pedidos con
+           varios artículos en un solo conteo ambiguo. */
+        gaItems.forEach(function (gaItem) {
+          gaTrack("click_whatsapp", {
+            currency: "MXN",
+            value: gaItem.price * gaItem.quantity,
+            delivery_mode: state.mode || undefined,
+            item_id: gaItem.item_id,
+            item_name: gaItem.item_name,
+            item_variant: gaItem.item_variant,
+            items: [gaItem]
+          });
+        });
         window.open(waLink(buildOrderText()), "_blank", "noopener");
       }
 
@@ -1546,8 +1688,14 @@
         renderCart();
         toast("Recoger en San Pedro Nopancalco");
       });
-      $("cartFab").addEventListener("click", function () { openOverlay($("cartOverlay")); });
-      $("barOpen").addEventListener("click", function () { openOverlay($("cartOverlay")); });
+      function openCartWithTracking() {
+        if (cartCount() > 0) {
+          gaTrack("view_cart", { currency: "MXN", value: subtotal(), items: gaCartItems() });
+        }
+        openOverlay($("cartOverlay"));
+      }
+      $("cartFab").addEventListener("click", openCartWithTracking);
+      $("barOpen").addEventListener("click", openCartWithTracking);
       $("orderBtn").addEventListener("click", sendOrder);
 
       /* ============ Eventos del catálogo ============ */
@@ -1580,16 +1728,19 @@
           getSel(p1).ci = +parts[1];
           var c1 = selColor(p1);
           if (c1 && c1.sizes && c1.sizes.indexOf(getSel(p1).si) === -1) getSel(p1).si = c1.sizes[0];
-          trackGA("select_item", { currency: "MXN", value: selPrice(p1), items: [gaItem(p1, 1)] });
+          gaTrack("select_item", { currency: "MXN", value: selPrice(p1), items: [gaItemForProduct(p1, 1)] });
+          /* Al cambiar la variante, esa variante sí cuenta como vista. */
+          delete gaViewedProducts[p1.id];
           render();
           return;
         }
         var szb = e.target.closest("[data-size]");
         if (szb) {
           var parts2 = szb.getAttribute("data-size").split(":");
-          var p2 = productById(parts2[0]);
-          getSel(p2).si = +parts2[1];
-          trackGA("select_item", { currency: "MXN", value: selPrice(p2), items: [gaItem(p2, 1)] });
+          var pSize = productById(parts2[0]);
+          getSel(pSize).si = +parts2[1];
+          gaTrack("select_item", { currency: "MXN", value: selPrice(pSize), items: [gaItemForProduct(pSize, 1)] });
+          delete gaViewedProducts[pSize.id];
           render();
           return;
         }
@@ -1757,6 +1908,36 @@
         renderCoverage();
         renderCart();
       });
+
+      /* Enlace general de WhatsApp del pie: también cuenta como
+         click_whatsapp, marcado como contacto general (sin producto). */
+      document.querySelectorAll('footer a[href^="https://wa.me/"]').forEach(function (a) {
+        a.addEventListener("click", function () {
+          gaTrack("click_whatsapp", { link_type: "footer_contact" });
+        });
+      });
+
+      /* ============ Sección de tatuajes ============
+         La pregunta pliega y despliega la tarjeta. Eventos GA4:
+         tattoo_section_expand (al desplegar), tattoo_reserve_click y
+         tattoo_instagram_click (clics en los botones). */
+      (function initTattooSection() {
+        var toggle = $("tattooToggle");
+        var body = $("tattooBody");
+        if (!toggle || !body) return;
+        toggle.addEventListener("click", function () {
+          var open = body.hidden;
+          body.hidden = !open;
+          toggle.setAttribute("aria-expanded", open ? "true" : "false");
+          if (open) gaTrack("tattoo_section_expand", {});
+        });
+        $("tattooReserve").addEventListener("click", function () {
+          gaTrack("tattoo_reserve_click", {});
+        });
+        $("tattooInstagram").addEventListener("click", function () {
+          gaTrack("tattoo_instagram_click", {});
+        });
+      })();
 
       /* ============ Inicio ============ */
       var totalVariants = 0;
