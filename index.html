@@ -177,22 +177,35 @@
       .pay-row .pay-tag.discount { color: var(--ok); }
       .pay-note { margin: 12px 0 0; color: var(--ink-2); font-size: .94rem; line-height: 1.55; }
 
-      /* ---------- Envío fuera de Pachuca (TikTok Shop, discreto) ---------- */
-      .ts-line {
-        margin: 16px 0 0; max-width: 760px; text-align: center;
-        font-size: .9rem; line-height: 1.5;
-      }
-      .ts-link {
-        display: inline-flex; align-items: center; gap: 6px;
+      /* ---------- Plataformas con envío (TikTok Shop y Mercado Libre, discreto) ---------- */
+      .platform-lines { margin: 16px 0 0; max-width: 760px; display: grid; gap: 10px; }
+      .ts-line, .ml-line { margin: 0; font-size: .9rem; line-height: 1.5; }
+      .ts-link, .ml-link {
+        display: flex; align-items: center; gap: 10px;
         background: var(--card); color: var(--ink);
-        border: 1.5px solid var(--ink); padding: 8px 14px; min-height: 40px;
+        border: 1.5px solid var(--ink); padding: 9px 14px; min-height: 44px;
         font-weight: 700; font-size: .88rem; text-decoration: none;
       }
-      .ts-link:hover { background: var(--paper-2); }
-      .ts-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .ts-link:hover, .ml-link:hover { background: var(--paper-2); }
+      .ts-link:focus-visible, .ml-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .ts-link .platform-text, .ml-link .platform-text { flex: 1; min-width: 0; }
+      .ts-link .platform-arrow, .ml-link .platform-arrow { flex: none; }
+      .platform-icon {
+        flex: none; width: 28px; height: 28px;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .icon-tiktok { background: #000; color: #fff; border-radius: 5px; }
+      .icon-tiktok svg { width: 17px; height: 17px; }
+      .icon-ml {
+        background: #ffe600; color: #2d3277; border: 1.5px solid var(--ink);
+        border-radius: 50%; font-size: .68rem; font-weight: 900; letter-spacing: .02em;
+      }
       .ts-note {
         display: block; margin-top: 6px; color: var(--ink-3);
-        font-size: .82rem; font-weight: 600;
+        font-size: .82rem; font-weight: 600; text-align: center;
+      }
+      @media (max-width: 560px) {
+        .ts-link, .ml-link { padding: 9px 12px; }
       }
 
       /* ---------- Promoción decembrina (banner blanco y negro) ---------- */
@@ -772,10 +785,23 @@
           </div>
           <p class="pay-note">Ambos precios están indicados en cada producto. Sin cargos adicionales al pagar.</p>
         </div>
-        <p class="ts-line">
-          <a class="ts-link" href="https://vt.tiktok.com/ZS9aubX6PWF1H-dBayJ/" target="_blank" rel="noopener">¿Estás fuera de Pachuca? Compra con envío en TikTok Shop <span aria-hidden="true">→</span></a>
-          <span class="ts-note">Aprovecha importantes descuentos y la posibilidad de envío gratis en TikTok Shop.</span>
-        </p>
+        <div class="platform-lines">
+          <p class="ts-line">
+            <a class="ts-link" href="https://vt.tiktok.com/ZS9aubX6PWF1H-dBayJ/" target="_blank" rel="noopener">
+              <span class="platform-icon icon-tiktok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+              <span class="platform-text">¿Estás fuera de Pachuca? Compra con envío en TikTok Shop</span>
+              <span class="platform-arrow" aria-hidden="true">→</span>
+            </a>
+            <span class="ts-note">Aprovecha importantes descuentos y la posibilidad de envío gratis en TikTok Shop.</span>
+          </p>
+          <p class="ml-line">
+            <a class="ml-link" href="https://meli.la/34d2zcN" target="_blank" rel="noopener">
+              <span class="platform-icon icon-ml" aria-hidden="true">ML</span>
+              <span class="platform-text">¿Prefieres comprar por Mercado Libre? Encuéntranos también ahí, con envío protegido.</span>
+              <span class="platform-arrow" aria-hidden="true">→</span>
+            </a>
+          </p>
+        </div>
         <section class="promo-box" aria-label="Promoción decembrina en aerosoles MTN 94 y HC2">
           <h2>Promoción decembrina</h2>
           <p class="promo-limit">Solo por tiempo limitado</p>
