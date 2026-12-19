@@ -177,6 +177,24 @@
       .pay-row .pay-tag.discount { color: var(--ok); }
       .pay-note { margin: 12px 0 0; color: var(--ink-2); font-size: .94rem; line-height: 1.55; }
 
+      /* ---------- Envío fuera de Pachuca (TikTok Shop, discreto) ---------- */
+      .ts-line {
+        margin: 16px 0 0; max-width: 760px; text-align: center;
+        font-size: .9rem; line-height: 1.5;
+      }
+      .ts-link {
+        display: inline-flex; align-items: center; gap: 6px;
+        background: var(--card); color: var(--ink);
+        border: 1.5px solid var(--ink); padding: 8px 14px; min-height: 40px;
+        font-weight: 700; font-size: .88rem; text-decoration: none;
+      }
+      .ts-link:hover { background: var(--paper-2); }
+      .ts-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .ts-note {
+        display: block; margin-top: 6px; color: var(--ink-3);
+        font-size: .82rem; font-weight: 600;
+      }
+
       /* ---------- Promoción decembrina (banner blanco y negro) ---------- */
       .promo-box {
         margin-top: 22px; border: 3px solid #111; background: #fff; color: #111;
@@ -754,6 +772,10 @@
           </div>
           <p class="pay-note">Ambos precios están indicados en cada producto. Sin cargos adicionales al pagar.</p>
         </div>
+        <p class="ts-line">
+          <a class="ts-link" href="https://vt.tiktok.com/ZS9aubX6PWF1H-dBayJ/" target="_blank" rel="noopener">¿Estás fuera de Pachuca? Compra con envío en TikTok Shop <span aria-hidden="true">→</span></a>
+          <span class="ts-note">Los precios en TikTok Shop ya incluyen envío.</span>
+        </p>
         <section class="promo-box" aria-label="Promoción decembrina en aerosoles MTN 94 y HC2">
           <h2>Promoción decembrina</h2>
           <p class="promo-limit">Solo por tiempo limitado</p>
