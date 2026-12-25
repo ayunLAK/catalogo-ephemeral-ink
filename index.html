@@ -2574,7 +2574,7 @@
           if (!p) return "";
           var price = minPrice(p);
           return '<article class="feat-card"><figure>'
-            + '<img src="' + p.img + '?v=20261204" alt="' + p.alt + '" loading="lazy" />'
+            + '<img src="' + (p.img.indexOf('data:')===0 ? p.img : p.img + '?v=20261204') + '" alt="' + p.alt + '" loading="lazy" />'
             + '<span class="feat-badge">' + f.badge + "</span></figure>"
             + '<div class="feat-body"><h3>' + p.name + "</h3>"
             + '<div class="meta">' + [subLabel(p.cat, p.sub), p.pres].filter(Boolean).join(" · ") + "</div>"
@@ -2767,7 +2767,7 @@
             price: def.price,
             pricePublic: def.pricePublic,
             pack: def.pack,
-            img: p.img + "?v=20261204",
+            img: (p.img.indexOf("data:")===0 ? p.img : p.img + "?v=20261204"),
             qty: 1
           };
         }
@@ -3171,7 +3171,7 @@
           html += items.map(function (p) {
             var price = minPrice(p);
             return '<button type="button" class="suggest-item" role="option" data-sug-product="' + p.id + '">'
-              + '<img src="' + p.img + '?v=20261204" alt="" loading="lazy" />'
+              + '<img src="' + (p.img.indexOf('data:')===0 ? p.img : p.img + '?v=20261204') + '" alt="" loading="lazy" />'
               + '<span class="si-main"><span class="si-name">' + p.name + "</span>"
               + '<span class="si-meta">' + [subLabel(p.cat, p.sub), p.pres].filter(Boolean).join(" · ") + "</span></span>"
               + '<span class="si-price">' + (p.sizes ? "desde " : "") + money(price) + "</span></button>";
